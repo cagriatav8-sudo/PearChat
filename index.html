@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Pear-AI Destek v2</title>
+    <style>
+        body { margin: 0; background: #1a1a1a; color: white; font-family: sans-serif; overflow: hidden; }
+        .pear-drop { position: absolute; font-size: 30px; animation: fall linear infinite; top: -50px; z-index: -1; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+        
+        #intro { position: fixed; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; transition: opacity 2s; cursor: pointer; }
+        .pear-logo { font-size: 100px; }
+
+        #chat-container { width: 400px; height: 500px; margin: 50px auto; background: #222; border-radius: 10px; display: flex; flex-direction: column; border: 1px solid #444; }
+        #chat-log { flex: 1; padding: 20px; overflow-y: auto; }
+        .input-area { display: flex; padding: 10px; }
+        input { flex: 1; padding: 10px; background: #333; border: none; color: white; border-radius: 5px; }
+        button { padding: 10px; margin-left: 5px; background: #5a5; border: none; cursor: pointer; color: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="intro" onclick="this.style.opacity='0'; setTimeout(()=>this.remove(), 2000)">
+        <div class="pear-logo">🍐</div>
+        <p>Pear-AI Destek Sistemine Hoşgeldiniz...</p>
+    </div>
+
+    <div id="chat-container">
+        <div id="chat-log"></div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Komut giriniz...">
+            <button onclick="handleSend()">Gönder</button>
+        </div>
+    </div>
+
+    <script>
+        function createPear() {
+            const p = document.createElement('div');
+            p.className = 'pear-drop';
+            p.innerText = '🍐';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
+        }
+        setInterval(createPear, 500);
+
+        const chatLog = document.getElementById('chat-log');
+        
+        window.onload = () => {
+            chatLog.innerHTML += `<p><b>Pear:</b> 
+            1. <b>link:</b> Size Pear-AI, Pear Sitesi ve Pear Chat linklerini verir.<br>
+            2. <b>pear2:</b> Müşteri Temsilcimiz Destek 2 (WhatsApp) ile görüşmenizi sağlar.</p>`;
+        };
+
+        function handleSend() {
+            const input = document.getElementById('userInput');
+            const val = input.value.toLowerCase().trim();
+            if(!val) return;
+            
+            chatLog.innerHTML += `<p><b>Sen:</b> ${input.value}</p>`;
+            
+            if(val === 'link') {
+                chatLog.innerHTML += `<p><b>Pear:</b> Linkler:<br>
+                Pear: <a href="https://cagriatav8-sudo.github.io/Pear/" target="_blank">Tıkla</a><br>
+                Pear AI: <a href="https://cagriatav8-sudo.github.io/PearAI/" target="_blank">Tıkla</a><br>
+                Pear Chat: <a href="https://cagriatav8-sudo.github.io/PearChat/" target="_blank">Tıkla</a></p>`;
+            } 
+            else if(val === 'pear2') {
+                chatLog.innerHTML += `<p><b>Pear:</b> Müşteri temsilcimize bağlanmak için: <a href="https://api.whatsapp.com/send/?phone=905400011639&text=Pear+Official+Destek&type=phone_number&app_absent=0" target="_blank">Buraya Tıklayın</a></p>`;
+            } 
+            else {
+                chatLog.innerHTML += `<p><b>Pear:</b> Komut anlaşılamadı. 'link' veya 'pear2' yazabilirsin.</p>`;
+            }
+            input.value = '';
+            chatLog.scrollTop = chatLog.scrollHeight;
+        }
+    </script>
+</body>
+</html>
